@@ -892,9 +892,14 @@ export function LedgerTables({
       {/* Data Table */}
       <div className="admin-card overflow-x-auto">
         {loading ? (
-          <p className="py-12 text-center text-sm font-bold text-slate-400">
-            جاري التحميل...
-          </p>
+          <div className="space-y-3 p-5">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="h-12 animate-pulse rounded-xl bg-slate-100"
+              />
+            ))}
+          </div>
         ) : activeRowCount === 0 ? (
           <p className="py-12 text-center text-sm font-bold text-slate-400">
             {showDeleted
@@ -903,7 +908,7 @@ export function LedgerTables({
           </p>
         ) : (
           <table className="min-w-full divide-y divide-slate-200 text-right text-sm">
-            <thead className="bg-slate-50/90 text-xs font-extrabold text-slate-600">
+            <thead className="sticky top-0 z-10 bg-slate-50/95 text-xs font-extrabold text-slate-600 backdrop-blur-sm">
               {activeModule === "cash_receipts" && (
                 <tr>
                   <th className="px-4 py-3.5">النوع</th>

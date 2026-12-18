@@ -25,11 +25,13 @@ export async function parseVoiceAudio({
   pendingDraft,
 }: ParseVoiceParams): Promise<VoiceParseResult> {
   const formData = new FormData();
-  const ext = mimeType.includes("mp4")
-    ? "m4a"
-    : mimeType.includes("ogg")
-      ? "ogg"
-      : "webm";
+  const ext = mimeType.includes("wav")
+    ? "wav"
+    : mimeType.includes("mp4")
+      ? "m4a"
+      : mimeType.includes("ogg")
+        ? "ogg"
+        : "webm";
 
   formData.append("audio", audioBlob, `voice.${ext}`);
   formData.append("mimeType", mimeType);

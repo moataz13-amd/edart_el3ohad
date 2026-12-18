@@ -17,6 +17,7 @@ import {
   ArrowUpRight,
   Scale,
   Pencil,
+  Printer,
 } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { getSupabaseClient } from "@/lib/supabase/client";
@@ -285,7 +286,14 @@ export default function AdminSupplierDetailPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="no-print flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-2.5 text-xs font-bold text-white ring-1 ring-white/25 transition hover:bg-white/25"
+              >
+                <Printer size={15} /> طباعة
+              </button>
               <Link
                 href={`/view/suppliers/${supplier.id}`}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-2.5 text-xs font-bold text-white ring-1 ring-white/25 transition hover:bg-white/25"
@@ -420,7 +428,7 @@ export default function AdminSupplierDetailPage() {
         </section>
 
         {/* Transaction Composer */}
-        <form onSubmit={handleAddTx} className="admin-card mb-6 p-5">
+        <form onSubmit={handleAddTx} className="no-print admin-card mb-6 p-5">
           <h2 className="mb-3 text-sm font-extrabold text-slate-800">
             تسجيل حركة جديدة لـ {supplier.name}
           </h2>
@@ -466,7 +474,7 @@ export default function AdminSupplierDetailPage() {
         </form>
 
         {/* Filter Strip */}
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="no-print mb-4 flex flex-wrap gap-2">
           {(
             [
               { id: "active", label: "الكل" },

@@ -246,55 +246,88 @@ export default function ViewCategoryPage() {
   const headerSpeech = `${theme.label}. الإجمالي ${total} جنيه. عدد الحركات ${entries.length}.`;
 
   return (
-    <main className="father-mode mx-auto flex min-h-screen w-full max-w-md flex-col bg-[#F2EFE9]">
+    <main className="father-mode min-h-screen bg-[#F2EFE9] pb-12">
       {/* Colored Category Masthead */}
       <header
-        className="relative px-5 pb-14 pt-5 text-white"
+        className="relative px-5 pb-14 pt-5 text-white lg:px-8 lg:pb-16 lg:pt-7"
         style={{ background: HERO_GRADIENTS[slug] }}
       >
-        <div className="flex items-center justify-between">
-          <Link
-            href="/"
-            onClick={() => soundEffects.playTap()}
-            aria-label="رجوع"
-            className="flex h-13 w-13 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur-md ring-1 ring-white/25 transition active:scale-95"
-          >
-            <ArrowRight size={28} strokeWidth={2.6} />
-          </Link>
+        <div className="mx-auto max-w-md lg:max-w-6xl">
+          <div className="flex items-center justify-between">
+            <Link
+              href="/"
+              onClick={() => soundEffects.playTap()}
+              aria-label="رجوع"
+              className="flex h-13 w-13 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur-md ring-1 ring-white/25 transition active:scale-95"
+            >
+              <ArrowRight size={28} strokeWidth={2.6} />
+            </Link>
 
-          <button
-            type="button"
-            onClick={() => {
-              soundEffects.playTap();
-              voiceSpeaker.speak(headerSpeech);
-            }}
-            aria-label="اقرأ الملخص"
-            className="flex h-13 w-13 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur-md ring-1 ring-white/25 transition active:scale-95"
-          >
-            <Volume2 size={26} strokeWidth={2.4} />
-          </button>
-        </div>
-
-        <div className="mt-5 flex flex-col items-center text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-white/18 ring-1 ring-white/25">
-            <Icon size={34} strokeWidth={2.3} />
+            <button
+              type="button"
+              onClick={() => {
+                soundEffects.playTap();
+                voiceSpeaker.speak(headerSpeech);
+              }}
+              aria-label="اقرأ الملخص"
+              className="flex h-13 w-13 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur-md ring-1 ring-white/25 transition active:scale-95"
+            >
+              <Volume2 size={26} strokeWidth={2.4} />
+            </button>
           </div>
-          <span className="mt-2.5 text-xs font-extrabold text-white/80">
-            {theme.label}
-          </span>
-          <NumeralText
-            value={total}
-            currency
-            className="mt-1 text-5xl font-black tracking-tight text-white"
-          />
+
+          <div className="mt-5 flex flex-col items-center text-center lg:flex-row lg:justify-between lg:text-right">
+            <div className="flex flex-col items-center gap-3 lg:flex-row lg:gap-4">
+              <div className="flex h-16 w-16 items-center justify-center rounded-[22px] bg-white/18 ring-1 ring-white/25">
+                <Icon size={34} strokeWidth={2.3} />
+              </div>
+              <div>
+                <span className="text-xs font-extrabold text-white/80">
+                  {theme.label}
+                </span>
+                <p className="hidden text-xs font-medium text-white/70 lg:block">
+                  عدد الحركات: <NumeralText value={entries.length} />
+                </p>
+              </div>
+            </div>
+            <NumeralText
+              value={total}
+              currency
+              className="mt-2 text-5xl font-black tracking-tight text-white lg:mt-0 lg:text-6xl"
+            />
+          </div>
+
+          {/* Desktop Quick Category Switcher */}
+          <nav className="no-scrollbar mt-6 hidden items-center gap-2 overflow-x-auto lg:flex">
+            {VALID_SLUGS.map((s) => {
+              const t = CATEGORY_THEMES[s];
+              const NavIcon = t.icon;
+              const isCurrent = s === slug;
+              return (
+                <Link
+                  key={s}
+                  href={`/view/${s}`}
+                  onClick={() => soundEffects.playTap()}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+                    isCurrent
+                      ? "bg-white text-slate-900 shadow-sm"
+                      : "bg-white/14 text-white/90 hover:bg-white/22"
+                  }`}
+                >
+                  <NavIcon size={15} strokeWidth={2.4} />
+                  {t.label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
       </header>
 
-      {/* Overlapping Alabaster Sheet */}
-      <section className="sheet-surface relative z-10 -mt-8 flex-1 rounded-t-[36px] px-4 pb-10 pt-6">
+      {/* Overlapping Alabaster Sheet (Responsive Grid on Desktop) */}
+      <section className="sheet-surface relative z-10 mx-auto -mt-8 max-w-md rounded-t-[36px] px-4 pb-10 pt-6 lg:max-w-6xl lg:rounded-[32px] lg:p-7">
         {loading ? (
-          <div className="flex flex-col gap-3">
-            {[1, 2, 3].map((i) => (
+          <div className="grid gap-3 md:grid-cols-2">
+            {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
                 className="h-24 animate-pulse rounded-[26px] bg-slate-100"
@@ -318,7 +351,7 @@ export default function ViewCategoryPage() {
             </button>
           </div>
         ) : (
-          <div className="flex flex-col gap-3">
+          <div className="grid gap-3.5 md:grid-cols-2">
             {entries.map((item) => (
               <VisualEntryCard
                 key={item.id}

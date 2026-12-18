@@ -32,6 +32,8 @@ import {
   buildDailySummaryText,
   shareTextReport,
 } from "@/lib/utils/shareReport";
+import { CashFlowBarChart } from "@/components/shared/CashFlowBarChart";
+import { useCashFlow7Days } from "@/lib/hooks/useCashFlow7Days";
 
 type AdminTab = LedgerModule | "directory" | "voice_logs" | "settings";
 
@@ -78,6 +80,7 @@ export default function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState<AdminTab>("cash_receipts");
   const [summary, setSummary] = useState<DashboardSummaryView | null>(null);
   const [offScheduleTrigger, setOffScheduleTrigger] = useState(0);
+  const cashFlowPoints = useCashFlow7Days(user?.id, dataVersion);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -248,7 +251,7 @@ export default function AdminDashboardPage() {
           </nav>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-7">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-8">
           {/* Desktop Top Workspace Header */}
           <div className="mb-6 hidden items-center justify-between gap-4 lg:flex">
             <div>
@@ -398,6 +401,15 @@ export default function AdminDashboardPage() {
               </button>
             </section>
           )}
+
+          {/* 7-Day Cash Flow Chart on Overview Modules */}
+          {activeTab !== "directory" &&
+            activeTab !== "voice_logs" &&
+            activeTab !== "settings" && (
+              <section className="mb-6 hidden md:block">
+                <CashFlowBarChart points={cashFlowPoints} />
+              </section>
+            )}
 
           {/* Active Workspace Content */}
           <section>

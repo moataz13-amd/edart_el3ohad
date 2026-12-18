@@ -1,0 +1,36 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Runs every Monday and Thursday at 09:00 UTC (well under Supabase's 7-day pause window)
+    - cron: "0 9 * * 1,4"
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "ERROR: Set SUPABASE_URL and SUPABASE_ANON_KEY in GitHub Repository Secrets."
+            exit 1
+          fi
+
+          # Minimal HEAD request hitting PostgREST -> Postgres (safe with RLS, returns 0 rows)
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            -I \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "$SUPABASE_URL/rest/v1/app_settings?select=user_id&limit=1")
+
+          echo "Supabase HTTP status: $STATUS"
+          if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 300 ]; then
+            echo "Supabase project is awake and active."
+          else
+            echo "Unexpected status code: $STATUS"
+            exit 1
+          fi
